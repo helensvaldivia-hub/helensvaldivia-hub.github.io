@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Helens Denisse Valdivia Sepúlveda | Soporte TI, Sistemas & Datos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#040d0a',
+              panel: '#081712',
+              emerald: '#10b981',
+              mint: '#6ee7b7',
+              glow: '#34d399',
+              dark: '#064e3b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #040d0a;
+      color: #ecfdf5;
+      overflow-x: hidden;
+    }
+    #network-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(8, 23, 18, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(110, 231, 183, 0.65);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
+    }
+    .scanline {
+      position: relative;
+      overflow: hidden;
+    }
+    .scanline::after {
+      content: "";
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 45%;
+      background: linear-gradient(to bottom, transparent, rgba(52, 211, 153, 0.08), transparent);
+      animation: scan 6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes scan {
+      0% { top: -50%; }
+      100% { top: 150%; }
+    }
+    .neon-text {
+      text-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
+    }
+    .folder-content {
+      display: none;
+      animation: fadeSlide 0.35s ease forwards;
+    }
+    .folder-content.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Fondo Futurista Animado -->
+  <canvas id="network-canvas"></canvas>
+
+  <!-- Barra de Navegación -->
+  <header class="sticky top-0 z-50 border-b border-emerald-500/20 bg-[#040d0a]/85 backdrop-blur-md">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" class="font-mono text-emerald-300 font-bold tracking-wider flex items-center gap-2 text-sm sm:text-base">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>&lt;HelensValdivia /&gt;</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm text-emerald-100/80">
+        <a href="#inicio" class="hover:text-emerald-300 transition">Inicio</a>
+        <a href="#sobre-mi" class="hover:text-emerald-300 transition">Sobre mí</a>
+        <a href="#habilidades" class="hover:text-emerald-300 transition">Habilidades</a>
+        <a href="#proyectos" class="hover:text-emerald-300 transition">Proyectos</a>
+        <a href="#formacion" class="hover:text-emerald-300 transition">Formación</a>
+        <a href="#contacto" class="px-3.5 py-1.5 rounded-lg border border-emerald-400/50 text-emerald-300 hover:bg-emerald-500/15 transition">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-24 py-12 sm:py-20">
+
+    <!-- 1. HERO PRINCIPAL (Sin iniciales, nombre limpio protagonista) -->
+    <section id="inicio" class="glass-card scanline rounded-2xl p-7 sm:p-12 border-emerald-400/30">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-500/30 text-emerald-300 font-mono text-xs mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>SISTEMA EN LÍNEA // SOPORTE TI • INFRAESTRUCTURA • DATOS</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white neon-text leading-tight">
+        HELENS DENISSE VALDIVIA SEPÚLVEDA
+      </h1>
+
+      <p class="mt-3 font-mono text-base sm:text-xl text-emerald-300">
+        Analista Programador en Formación &bull; Soporte TI, Sistemas y Redes
+      </p>
+
+      <p class="mt-6 text-emerald-100/85 text-base sm:text-lg max-w-3xl leading-relaxed">
+        Estudiante de 3.er semestre de Analista Programador en INACAP Sede Santiago Sur (egreso estimado diciembre de 2026). Combino formación práctica en administración de Windows Server, redes con Cisco Packet Tracer, bases de datos y análisis con Power BI con experiencia brindando orientación tecnológica a usuarios y más de 8 años autogestionando mi emprendimiento propio, <strong class="text-emerald-300 font-semibold">Lechuza_Strech</strong>.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#proyectos" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold transition shadow-lg shadow-emerald-500/20">
+          Explorar proyectos
+        </a>
+        <a href="#contacto" class="px-6 py-3 rounded-xl border border-emerald-400/50 hover:border-emerald-300 hover:bg-emerald-500/10 text-emerald-200 font-medium transition">
+          Contacto directo
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE MÍ -->
+    <section id="sobre-mi" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest">// 01. PERFIL</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Sobre mí</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="font-mono text-emerald-300 font-semibold text-sm mb-3">01 // RESUMEN PROFESIONAL</h3>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            Formación práctica en sistemas operativos, servidores, redes y análisis de datos, respaldada por una sólida capacidad de comunicación, orden operativo y resolución de problemas adquirida en entornos reales de atención al usuario y autogestión.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="font-mono text-emerald-300 font-semibold text-sm mb-3">02 // INTERESES TECNOLÓGICOS</h3>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            Administración de Windows Server y Linux/Ubuntu (WSL), configuración de redes, diagnóstico y soporte técnico, bases de datos (MongoDB, SQL), inteligencia de negocios con Power BI y desarrollo de herramientas web funcionales.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="font-mono text-emerald-300 font-semibold text-sm mb-3">03 // ENFOQUE PROFESIONAL</h3>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            Desempeñarme en equipos de soporte TI, sistemas, redes o apoyo en datos y desarrollo donde pueda aportar diagnóstico práctico de incidencias, trato claro con usuarios y aprendizaje continuo en proyectos reales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HABILIDADES TÉCNICAS -->
+    <section id="habilidades" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest">// 02. STACK Y COMPETENCIAS</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Habilidades Técnicas</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="text-emerald-300 font-bold mb-3 flex items-center gap-2">
+            <span>🖥️</span> Sistemas y Redes
+          </h3>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Windows Server (AD DS, DNS, IIS, FTP)</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Linux / Ubuntu (WSL)</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Cisco Packet Tracer</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">DHCP & Enrutamiento</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="text-emerald-300 font-bold mb-3 flex items-center gap-2">
+            <span>🛠️</span> Soporte y Usuarios
+          </h3>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Diagnóstico de incidencias</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Configuración de equipos</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Orientación a usuarios</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Trabajo bajo presión</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="text-emerald-300 font-bold mb-3 flex items-center gap-2">
+            <span>📊</span> Datos y Ofimática
+          </h3>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Power BI (DAX & Multitabla)</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">MongoDB (CRUD & Pipelines)</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">SQL</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Microsoft Excel</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:col-span-2 lg:col-span-3">
+          <h3 class="text-emerald-300 font-bold mb-3 flex items-center gap-2">
+            <span>💻</span> Desarrollo Web & Herramientas (Formación Analista Programador)
+          </h3>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">HTML5 / CSS3</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">JavaScript (ES6+)</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">React</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Node.js</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Python / Django</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Git / GitHub</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200">Inglés Intermedio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROYECTOS POR CARPETAS + MINI-JUEGO RED SEGURA PIX -->
+    <section id="proyectos" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest">// 03. DIRECTORIO DE PROYECTOS</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Proyectos & Laboratorio Interactivo</h2>
+        <p class="text-sm text-emerald-100/70 mt-1">Haz clic en cada carpeta para desplegar los detalles técnicos o probar el mini-juego en vivo.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Carpeta 1: Windows Server 2022 -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between font-mono text-xs text-emerald-400 mb-2">
+            <span>📁 proyectos/windows-server-2022</span>
+            <span>INFRAESTRUCTURA</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Implementación de Windows Server 2022</h3>
+          <p class="text-sm text-emerald-100/80 mt-2">
+            Despliegue y configuración integral de servicios de red y administración centralizada en entorno virtualizado VirtualBox, documentado mediante demostración en video.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-xs">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">AD DS</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">DNS</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">IIS</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">FTP / File Server</span>
+          </div>
+          <button onclick="toggleFolder('f-win')" class="mt-5 w-full py-2 rounded-lg border border-emerald-400/40 hover:bg-emerald-500/15 font-mono text-xs text-emerald-300 transition">
+            Abrir carpeta / Ver detalles ▾
+          </button>
+          <div id="f-win" class="folder-content mt-4 pt-4 border-t border-emerald-500/20 text-xs text-emerald-100/85 space-y-2">
+            <p><strong class="text-emerald-300">1. Active Directory & DNS:</strong> Creación de dominio, unidades organizativas, usuarios y políticas básicas de acceso.</p>
+            <p><strong class="text-emerald-300">2. Servicios Web & Archivos:</strong> Publicación de sitio interno en IIS, transferencia segura vía FTP y carpetas compartidas con permisos NTFS.</p>
+          </div>
+        </div>
+
+        <!-- Carpeta 2: Cisco Packet Tracer -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between font-mono text-xs text-emerald-400 mb-2">
+            <span>📁 proyectos/redes-cisco</span>
+            <span>NETWORKING</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Laboratorios de Redes con Cisco Packet Tracer</h3>
+          <p class="text-sm text-emerald-100/80 mt-2">
+            Diseño, simulación y verificación de topologías de red empresariales asegurando conectividad entre subredes y asignación dinámica de direcciones.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-xs">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Enrutamiento Estático</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">DHCP</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Seguridad de Red</span>
+          </div>
+          <button onclick="toggleFolder('f-cisco')" class="mt-5 w-full py-2 rounded-lg border border-emerald-400/40 hover:bg-emerald-500/15 font-mono text-xs text-emerald-300 transition">
+            Abrir carpeta / Ver detalles ▾
+          </button>
+          <div id="f-cisco" class="folder-content mt-4 pt-4 border-t border-emerald-500/20 text-xs text-emerald-100/85 space-y-2">
+            <p><strong class="text-emerald-300">1. Direccionamiento & DHCP:</strong> Segmentación IPv4 y configuración de pools DHCP con exclusiones para servidores y gateways.</p>
+            <p><strong class="text-emerald-300">2. Conectividad & Hardening:</strong> Rutas estáticas verificadas con pruebas ICMP y aseguramiento básico de acceso a dispositivos de red.</p>
+          </div>
+        </div>
+
+        <!-- Carpeta 3: Power BI & Tradición Activa / Desarrollo -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between font-mono text-xs text-emerald-400 mb-2">
+            <span>📁 proyectos/datos-y-web</span>
+            <span>BI & SOFTWARE</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Power BI, Tradición Activa & BeadOwl</h3>
+          <p class="text-sm text-emerald-100/80 mt-2">
+            Modelamiento multitabla con medidas DAX en Power BI junto a proyectos de desarrollo web como <em>Tradición Activa</em>, <em>BeadOwl</em> y el catálogo de <em>Lechuza_Strech</em>.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-xs">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Power BI / DAX</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">React / Django</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">MongoDB</span>
+          </div>
+          <button onclick="toggleFolder('f-bi')" class="mt-5 w-full py-2 rounded-lg border border-emerald-400/40 hover:bg-emerald-500/15 font-mono text-xs text-emerald-300 transition">
+            Abrir carpeta / Ver detalles ▾
+          </button>
+          <div id="f-bi" class="folder-content mt-4 pt-4 border-t border-emerald-500/20 text-xs text-emerald-100/85 space-y-2">
+            <p><strong class="text-emerald-300">• Business Intelligence:</strong> Dashboards interactivos con relaciones de tablas y métricas DAX para toma de decisiones.</p>
+            <p><strong class="text-emerald-300">• Tradición Activa & BeadOwl:</strong> Levantamiento de requerimientos, gestión de proyecto y aplicaciones web orientadas a usuarios reales.</p>
+          </div>
+        </div>
+
+        <!-- Carpeta 4: MINI-JUEGO TI INTERACTIVO RED SEGURA PIX -->
+        <div class="glass-card rounded-2xl p-6 border-emerald-400/50">
+          <div class="flex items-center justify-between font-mono text-xs text-emerald-300 mb-2">
+            <span>🎮 proyectos/red-segura-pix</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">JUEGO EN VIVO</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Red Segura Pix — Defensa de Nodos</h3>
+          <p class="text-sm text-emerald-100/80 mt-2">
+            Mini-juego web desarrollado en JavaScript puro para demostrar lógica de estados en tiempo real, eventos asíncronos y control de puntuación.
+          </p>
+
+          <!-- Panel Jugable -->
+          <div class="mt-4 p-4 rounded-xl bg-[#040d0a]/90 border border-emerald-500/30">
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-emerald-300">PUNTOS: <strong id="game-score">0</strong></span>
+              <span class="text-emerald-200">TIEMPO: <strong id="game-time">20</strong>s</span>
+              <span class="text-emerald-400">RÉCORD: <strong id="game-best">0</strong></span>
+            </div>
+
+            <div id="game-grid" class="grid grid-cols-3 gap-2.5 my-3">
+              <!-- 9 nodos generados por JS -->
+            </div>
+
+            <div class="flex items-center justify-between gap-3 mt-3">
+              <p id="game-status" class="font-mono text-[11px] text-emerald-200/80">
+                Haz clic en los nodos con alerta ⚠️ para estabilizar la red.
+              </p>
+              <button id="start-game-btn" onclick="startGame()" class="shrink-0 px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-mono font-bold text-xs transition">
+                Iniciar
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. FORMACIÓN Y EXPERIENCIA -->
+    <section id="formacion" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest">// 04. TRAYECTORIA</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Formación y Experiencia</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Formación -->
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <h3 class="font-mono text-emerald-300 font-bold text-sm">🎓 FORMACIÓN ACADÉMICA</h3>
+
+          <div class="border-l-2 border-emerald-400 pl-4 space-y-1">
+            <p class="font-bold text-white">Técnico de Nivel Superior Analista Programador</p>
+            <p class="text-xs font-mono text-emerald-300">INACAP, Sede Santiago Sur &bull; 3.er Semestre (Egreso est. Dic 2026)</p>
+            <p class="text-xs text-emerald-100/75 pt-1">Sistemas operativos, servidores, redes, bases de datos, BI y programación.</p>
+          </div>
+
+          <div class="border-l-2 border-emerald-500/40 pl-4 space-y-1">
+            <p class="font-bold text-white">Talleres EMT Crea Empresas</p>
+            <p class="text-xs font-mono text-emerald-300">Red INACAP Crea Empresas &bull; 2025</p>
+            <p class="text-xs text-emerald-100/75 pt-1">Gestión de negocios, desarrollo emprendedor y redes de colaboración.</p>
+          </div>
+
+          <div class="border-l-2 border-emerald-500/40 pl-4 space-y-1">
+            <p class="font-bold text-white">Educación Básica y Media</p>
+            <p class="text-xs font-mono text-emerald-300">Liceo Puente Alto, Santiago</p>
+          </div>
+        </div>
+
+        <!-- Experiencia -->
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <h3 class="font-mono text-emerald-300 font-bold text-sm">💼 EXPERIENCIA LABORAL</h3>
+
+          <div class="border-l-2 border-emerald-400 pl-4 space-y-1">
+            <p class="font-bold text-white">Monitora Programa Becas TIC</p>
+            <p class="text-xs font-mono text-emerald-300">2019 – Actualidad (Temporada anual)</p>
+            <p class="text-xs text-emerald-100/80 pt-1">
+              Orientación directa, acompañamiento cercano y apoyo tecnológico a los beneficiarios y sus familias durante la entrega y configuración inicial de equipos, resolviendo dudas frecuentes con claridad y orden.
+            </p>
+          </div>
+
+          <div class="border-l-2 border-emerald-500/40 pl-4 space-y-1">
+            <p class="font-bold text-white">Fundadora y Creadora — Lechuza_Strech</p>
+            <p class="text-xs font-mono text-emerald-300">Más de 8 años de trayectoria</p>
+            <p class="text-xs text-emerald-100/80 pt-1">
+              Autogestión integral de emprendimiento creativo: diseño, manufactura, control de calidad, atención personalizada al cliente y administración general.
+            </p>
+          </div>
+
+          <div class="border-l-2 border-emerald-500/40 pl-4 space-y-1">
+            <p class="font-bold text-white">Asistencia en Encuadernación y Terminaciones</p>
+            <p class="text-xs font-mono text-emerald-300">Imprenta Valus &bull; Temporada de verano (2 años consecutivos)</p>
+            <p class="text-xs text-emerald-100/80 pt-1">
+              Control de calidad en línea de producción, acabados gráficos y cumplimiento de plazos estrictos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTO CON SEGURIDAD -->
+    <section id="contacto" class="glass-card rounded-2xl p-7 sm:p-10 border-emerald-400/35">
+      <div class="grid lg:grid-cols-5 gap-8 items-start">
+        <div class="lg:col-span-2 space-y-4">
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest">// 05. CONEXIÓN SEGURA</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Contacto</h2>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            ¿Quieres conversar sobre oportunidades en soporte TI, sistemas, redes o desarrollo? Envíame un mensaje directo o contáctame por mis canales profesionales.
+          </p>
+
+          <div class="pt-2 space-y-2.5 font-mono text-xs text-emerald-200">
+            <p>📍 Puente Alto, Santiago, Chile</p>
+            <p>✉️ <a href="mailto:helens.valdivia@gmail.com" class="text-emerald-300 underline hover:text-emerald-200">helens.valdivia@gmail.com</a></p>
+            <p>🔗 <a href="https://www.linkedin.com/in/helens-valdivia-1b1662371" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline hover:text-emerald-200">LinkedIn / Helens Valdivia</a></p>
+            <p>💻 <a href="https://github.com/helensvaldivia-hub" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline hover:text-emerald-200">GitHub / helensvaldivia-hub</a></p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/25 font-mono text-[11px] text-emerald-300/90">
+            🛡️ Formulario protegido con sanitización de entrada (anti-XSS), filtro Honeypot anti-bots y control de frecuencia de envío.
+          </div>
+        </div>
+
+        <form id="secure-contact-form" class="lg:col-span-3 space-y-4" novalidate>
+          <!-- Campo Honeypot invisible para atrapar bots -->
+          <div class="hidden" aria-hidden="true">
+            <label for="website-trap">No llenar este campo</label>
+            <input type="text" id="website-trap" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="c-name" class="block font-mono text-xs text-emerald-300 mb-1">Nombre *</label>
+              <input type="text" id="c-name" required maxlength="60" placeholder="Tu nombre"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#040d0a] border border-emerald-500/30 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label for="c-email" class="block font-mono text-xs text-emerald-300 mb-1">Correo electrónico *</label>
+              <input type="email" id="c-email" required maxlength="80" placeholder="nombre@empresa.cl"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#040d0a] border border-emerald-500/30 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="c-subject" class="block font-mono text-xs text-emerald-300 mb-1">Asunto *</label>
+            <input type="text" id="c-subject" required maxlength="90" placeholder="Ej. Oportunidad Soporte TI / Proyecto"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#040d0a] border border-emerald-500/30 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+
+          <div>
+            <label for="c-message" class="block font-mono text-xs text-emerald-300 mb-1">Mensaje *</label>
+            <textarea id="c-message" rows="4" required maxlength="600" placeholder="Escribe tu mensaje aquí..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#040d0a] border border-emerald-500/30 text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm transition">
+              Enviar mensaje seguro
+            </button>
+            <p id="form-feedback" class="font-mono text-xs text-emerald-300"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 border-t border-emerald-500/20 py-8 text-center font-mono text-xs text-emerald-200/60">
+    <p>&copy; 2026 HELENS DENISSE VALDIVIA SEPÚLVEDA &bull; Portafolio TI</p>
+  </footer>
+
+  <script>
+    // 1. ANIMACIÓN DE NODOS DE RED EN CANVAS
+    const canvas = document.getElementById('network-canvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 42; i++) {
+      nodes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 1
+      });
+    }
+
+    function animateNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.45)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const n2 = nodes[j];
+          const dist = Math.hypot(n.x - n2.x, n.y - n2.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(n2.x, n2.y);
+            ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - dist / 130) * 0.18})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateNetwork);
+    }
+    animateNetwork();
+
+    // 2. CARPETAS EXPANDIBLES DE PROYECTOS
+    function toggleFolder(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('active');
+    }
+
+    // 3. MINI-JUEGO TI: RED SEGURA PIX
+    const gridEl = document.getElementById('game-grid');
+    const scoreEl = document.getElementById('game-score');
+    const timeEl = document.getElementById('game-time');
+    const bestEl = document.getElementById('game-best');
+    const statusEl = document.getElementById('game-status');
+    const startBtn = document.getElementById('start-game-btn');
+
+    let score = 0;
+    let timeLeft = 20;
+    let bestScore = Number(localStorage.getItem('red_segura_pix_best') || 0);
+    let activeNode = -1;
+    let gameTimer = null;
+    let nodeTimer = null;
+    let isPlaying = false;
+
+    bestEl.textContent = bestScore;
+
+    function buildGrid() {
+      gridEl.innerHTML = '';
+      for (let i = 0; i < 9; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'h-12 rounded-lg border border-emerald-500/25 bg-emerald-950/40 font-mono text-xs text-emerald-400/70 transition flex items-center justify-center';
+        btn.textContent = `SRV-0${i + 1}`;
+        btn.onclick = () => handleNodeClick(i);
+        gridEl.appendChild(btn);
+      }
+    }
+    buildGrid();
+
+    function spawnAlert() {
+      const cells = gridEl.children;
+      for (let i = 0; i < cells.length; i++) {
+        cells[i].className = 'h-12 rounded-lg border border-emerald-500/25 bg-emerald-950/40 font-mono text-xs text-emerald-400/70 transition flex items-center justify-center';
+        cells[i].textContent = `SRV-0${i + 1}`;
+      }
+      activeNode = Math.floor(Math.random() * 9);
+      cells[activeNode].className = 'h-12 rounded-lg border-2 border-emerald-300 bg-emerald-500/30 font-mono text-xs font-bold text-white shadow-lg shadow-emerald-400/30 scale-105 transition flex items-center justify-center';
+      cells[activeNode].textContent = '⚠️ FIX';
+    }
+
+    function handleNodeClick(index) {
+      if (!isPlaying) return;
+      if (index === activeNode) {
+        score += 10;
+        scoreEl.textContent = score;
+        activeNode = -1;
+        spawnAlert();
+      } else {
+        score = Math.max(0, score - 5);
+        scoreEl.textContent = score;
+      }
+    }
+
+    function startGame() {
+      if (isPlaying) return;
+      isPlaying = true;
+      score = 0;
+      timeLeft = 20;
+      scoreEl.textContent = score;
+      timeEl.textContent = timeLeft;
+      startBtn.disabled = true;
+      startBtn.classList.add('opacity-50');
+      statusEl.textContent = '¡Estabiliza los nodos activos antes que acabe el tiempo!';
+      spawnAlert();
+
+      nodeTimer = setInterval(spawnAlert, 950);
+      gameTimer = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(gameTimer);
+          clearInterval(nodeTimer);
+          isPlaying = false;
+          startBtn.disabled = false;
+          startBtn.classList.remove('opacity-50');
+          startBtn.textContent = 'Reintentar';
+          buildGrid();
+          if (score > bestScore) {
+            bestScore = score;
+            localStorage.setItem('red_segura_pix_best', bestScore);
+            bestEl.textContent = bestScore;
+            statusEl.textContent = `🏆 ¡Nuevo récord en Red Segura Pix: ${score} pts!`;
+          } else {
+            statusEl.textContent = `✅ Ronda finalizada. Puntaje: ${score} pts.`;
+          }
+        }
+      }, 1000);
+    }
+
+    // 4. SEGURIDAD EN FORMULARIO DE CONTACTO (Sanitización XSS + Honeypot + Cooldown + Mailto directo)
+    let lastSubmitTime = 0;
+
+    function sanitizeInput(str) {
+      return str.replace(/[<>&"'`]/g, (char) => ({
+        '<': '&lt;',
+        '>': '&gt;',
+        '&': '&amp;',
+        '"': '&quot;',
+        "'": '&#39;',
+        '`': '&#96;'
+      }[char])).trim();
+    }
+
+    document.getElementById('secure-contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('form-feedback');
+
+      // 1) Verificación Honeypot anti-bots
+      if (document.getElementById('website-trap').value !== '') {
+        return;
+      }
+
+      // 2) Control de frecuencia (Rate Limiting: 15 segundos)
+      const now = Date.now();
+      if (now - lastSubmitTime < 15000) {
+        feedback.textContent = '⏳ Por seguridad, espera unos segundos antes de reenviar.';
+        return;
+      }
+
+      const rawName = document.getElementById('c-name').value;
+      const rawEmail = document.getElementById('c-email').value;
+      const rawSubject = document.getElementById('c-subject').value;
+      const rawMessage = document.getElementById('c-message').value;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (rawName.trim().length < 2 || !emailRegex.test(rawEmail.trim()) || rawMessage.trim().length < 10) {
+        feedback.textContent = '⚠️ Verifica que tu nombre, correo y mensaje (mín. 10 caracteres) sean válidos.';
+        return;
+      }
+
+      const cleanName = sanitizeInput(rawName);
+      const cleanEmail = sanitizeInput(rawEmail);
+      const cleanSubject = sanitizeInput(rawSubject);
+      const cleanMessage = sanitizeInput(rawMessage);
+
+      lastSubmitTime = now;
+
+      const mailtoLink = `mailto:helens.valdivia@gmail.com?subject=${encodeURIComponent('[Portafolio TI] ' + cleanSubject)}&body=${encodeURIComponent(`Nombre: ${cleanName}\nCorreo: ${cleanEmail}\n\nMensaje:\n${cleanMessage}`)}`;
+      window.location.href = mailtoLink;
+
+      feedback.textContent = `✅ Datos validados y sanitizados. Abriendo tu cliente de correo para enviar a Helens...`;
+      this.reset();
+    });
+  </script>
+</body>
+</html>
